@@ -1,6 +1,11 @@
 #include "Forward_Feed.h"
 
-Feed_Forward_t feed_forward;
+volatile Feed_Forward_t feed_forward = {
+    .input = 0, 
+    .target = 0,
+    .output = 0,
+    .K = 0.01  
+};
 
 void Forward_Feed_Init(Feed_Forward_t *feed_forward, float K, float target)
 {
